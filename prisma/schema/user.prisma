@@ -1,0 +1,43 @@
+model User {
+  id                  String          @id @default(uuid())
+  email               String          @unique
+  username            String?         @unique
+  firstName           String?
+  lastName            String?
+  password            String?
+  role                UserRole        @default(buyer)
+  activeMode          ActiveMode      @default(buyer)
+  country             String?
+  address             String?
+  appartment          String?
+  city                String?
+  postcode            String?
+  dateOfBirth         DateTime?
+  gender              String?
+  status              Boolean         @default(true)
+  isBlocked           Boolean         @default(false)
+  image               String?
+  phone               String?
+  googleId            String?         @unique
+  otp                 String?
+  otpExpiry           DateTime?
+  otpAttempts         Int             @default(0)
+  setupToken          String?
+  setupTokenExpiry    DateTime?
+  verifiedForget      Boolean         @default(false)
+  isVerified          Boolean         @default(false)
+  lastLoginAt         DateTime?
+  createdAt           DateTime        @default(now())
+  updatedAt           DateTime        @updatedAt
+
+  seller              Seller?
+  wishlists           Wishlist[]
+  productViews        ProductView[]
+  buyerConversations  Conversation[]  @relation("BuyerConversations")
+  sellerConversations Conversation[]  @relation("SellerConversations")
+  sentMessages        Message[]
+  websiteRatings      WebsiteRating[]
+  notifications       Notification[]
+
+  @@map("users")
+}

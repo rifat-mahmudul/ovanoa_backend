@@ -1,0 +1,33 @@
+model Product {
+  id               String        @id @default(uuid())
+  title            String
+  price            Int
+  originalPrice    Int?
+  unit             String        @default("Per Box")
+  brand            String?
+  colors           String[]
+  quantityKg       Int?
+  minimalQuantity  Int?
+  shortDescription String?
+  description      String?
+  categoryId       String
+  category         Category      @relation(fields: [categoryId], references: [id], onDelete: Restrict)
+  sellerId         String
+  seller           Seller        @relation(fields: [sellerId], references: [id], onDelete: Cascade)
+  thumbnail        String?
+  pictures         String[]
+  videos           String[]
+  viewsCount       Int           @default(0)
+  status           ProductStatus @default(pending)
+  createdAt        DateTime      @default(now())
+  updatedAt        DateTime      @updatedAt
+
+  wishlists     Wishlist[]
+  views         ProductView[]
+  conversations Conversation[]
+
+  @@index([categoryId])
+  @@index([sellerId])
+  @@index([status])
+  @@map("products")
+}

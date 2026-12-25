@@ -1,0 +1,34 @@
+enum UserRole {
+  admin
+  buyer
+  seller
+}
+
+enum ActiveMode {
+  buyer
+  seller
+}
+
+enum SellerStatus {
+  pending
+  approved
+  rejected
+}
+
+enum ProductStatus {
+  pending
+  approved
+  rejected
+}
+
+enum NotificationType {
+  seller_approved
+  seller_rejected
+  product_approved
+  product_rejected
+  new_message
+  new_seller_request
+  new_product_request
+  contact_support
+  system
+}
