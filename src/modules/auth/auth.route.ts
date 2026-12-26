@@ -18,6 +18,7 @@ import {
 } from "./auth-rate-limit.middleware.js";
 import { publicMutationRateLimiter } from "../../middlewares/rateLimit.middleware.js";
 import {
+  googleLoginController,
   changePasswordController,
   forgotPasswordController,
   getMeController,
@@ -93,6 +94,7 @@ router.post(
   requireCsrfForCookieEndpoint,
   refreshController,
 );
+router.post("/google", loginRateLimiter, googleLoginController);
 router.post("/logout", requireCsrfForCookieEndpoint, logoutController);
 router.post("/logout-all", requireAuth, logoutAllController);
 router.get("/sessions", requireAuth, listSessionsController);

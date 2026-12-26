@@ -1,3 +1,4 @@
+import { googleLoginUser } from "./google-auth.service.js";
 import {
   extractActorFromRequest,
   extractIpFromRequest,
@@ -498,6 +499,33 @@ export const revokeSessionController: RequestHandler = catchAsync(
         ? "Current session revoked. Please sign in again."
         : "Session revoked successfully.",
       data: { isCurrentRevoked: result.isCurrent },
+    });
+  },
+);
+
+export const googleLoginController: RequestHandler = catchAsync(
+  async (req, res) => {
+    const idToken =
+      typeof req.body?.idToken === "string" ? req.body.idToken.trim() : "";
+    if (!idToken) {
+      throw new ApiError(HTTP_STATUS.BAD_REQUEST, "Google ID token is required.");
+    }
+
+    const session = await googleLoginUser(idToken, extractSessionMeta(req));
+    setAuthCookies(res, {
+      accessToken: session.accessToken,
+      refreshToken: session.refreshToken,
+      csrfToken: session.csrfToken,
+    });
+    sendResponse(res, {
+      statusCode: HTTP_STATUS.OK,
+      message: "Signed in with Google.",
+      data: {
+        user: session.user,
+        accessToken: session.accessToken,
+        expiresIn: session.expiresIn,
+        csrfToken: session.csrfToken,
+      },
     });
   },
 );
