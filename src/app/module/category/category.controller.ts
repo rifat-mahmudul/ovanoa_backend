@@ -90,9 +90,11 @@ export class CategoryController {
     required: false,
     type: String,
   })
+  @ApiQuery({ name: 'parentId', required: false, type: String })
+  @ApiQuery({ name: 'flat', required: false, type: Boolean })
   @HttpCode(HttpStatus.OK)
   async getAllCategory(@Req() req: Request) {
-    const filters = pick(req.query, ['searchTerm', 'title']);
+    const filters = pick(req.query, ['searchTerm', 'title', 'parentId', 'flat']);
     const options = pick(req.query, ['limit', 'page', 'sortBy', 'sortOrder']);
     const result = await this.categoryService.getAllCategory(filters, options);
     return {

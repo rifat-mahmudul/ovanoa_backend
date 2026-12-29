@@ -244,13 +244,23 @@ export class ChatService {
       },
     });
 
-    const totalMessagesInConv = await this.prisma.message.count({
-      where: { conversationId },
-    });
+    const [totalSentByUser, existingRatingCount, senderUser] =
+      await Promise.all([
+        this.prisma.message.count({ where: { senderId: userId } }),
+        this.prisma.websiteRating.count({ where: { userId } }),
+        this.prisma.user.findUnique({
+          where: { id: userId },
+          select: { nextRatingPromptAt: true },
+        }),
+      ]);
+
+    const threshold = senderUser?.nextRatingPromptAt ?? 5;
+    const shouldPromptRating =
+      existingRatingCount === 0 && totalSentByUser >= threshold;
 
     return {
       message,
-      shouldPromptRating: totalMessagesInConv >= 5,
+      shouldPromptRating,
     };
   }
 

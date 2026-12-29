@@ -1,9 +1,11 @@
 import {
   Body,
   Controller,
+  Delete,
   Get,
   HttpCode,
   HttpStatus,
+  Param,
   Post,
   Req,
   UseGuards,
@@ -30,6 +32,16 @@ export class RatingController {
     return { message: 'Thank you for rating Ovanoa!', data };
   }
 
+  @Post('snooze')
+  @ApiOperation({ summary: 'Snooze review popup for next 20 messages' })
+  @ApiBearerAuth('access-token')
+  @UseGuards(AuthGuard())
+  @HttpCode(HttpStatus.OK)
+  async snooze(@Req() req: Request) {
+    const data = await this.ratingService.snooze(req.user!.id);
+    return { message: 'Review reminder snoozed', data };
+  }
+
   @Get()
   @ApiOperation({ summary: 'Get all website ratings (Admin only)' })
   @ApiBearerAuth('access-token')
@@ -37,5 +49,14 @@ export class RatingController {
   async findAll() {
     const data = await this.ratingService.findAll();
     return { message: 'Ratings fetched successfully', data };
+  }
+
+  @Delete(':id')
+  @ApiOperation({ summary: 'Delete website rating (Admin only)' })
+  @ApiBearerAuth('access-token')
+  @UseGuards(AuthGuard(UserRole.admin))
+  async remove(@Param('id') id: string) {
+    const data = await this.ratingService.remove(id);
+    return { message: 'Review deleted', data };
   }
 }

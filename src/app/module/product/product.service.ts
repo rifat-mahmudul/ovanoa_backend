@@ -365,11 +365,31 @@ export class ProductService {
       data.videos = [...product.videos, ...results.map((r) => r.url)];
     }
 
-    return this.prisma.product.update({
+    const updatedProduct = await this.prisma.product.update({
       where: { id },
       data,
       include: PRODUCT_INCLUDE,
     });
+
+    if (userRole !== UserRole.admin) {
+      const admins = await this.prisma.user.findMany({
+        where: { role: UserRole.admin },
+        select: { id: true },
+      });
+      if (admins.length > 0) {
+        await this.prisma.notification.createMany({
+          data: admins.map((admin) => ({
+            userId: admin.id,
+            type: NotificationType.new_product_request,
+            title: 'Product Updated',
+            message: `"${updatedProduct.title}" was updated by ${product.seller.shopName}.`,
+            link: '/admin/products',
+          })),
+        });
+      }
+    }
+
+    return updatedProduct;
   }
 
   async adminUpdateStatus(id: string, status: ProductStatus) {

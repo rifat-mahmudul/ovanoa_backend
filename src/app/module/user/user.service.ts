@@ -5,7 +5,7 @@ import {
   Injectable,
 } from '@nestjs/common';
 import bcrypt from 'bcrypt';
-import { ActiveMode, UserRole } from 'prisma/generated/prisma/enums';
+import { ActiveMode, NotificationType, UserRole } from 'prisma/generated/prisma/enums';
 import config from 'src/app/config';
 import buildWhereConditions from 'src/app/helper/buildWhereConditions';
 import { fileUpload } from 'src/app/helper/fileUploder';
@@ -188,11 +188,25 @@ export class UserService {
       throw new BadRequestException('Cannot block an admin user');
     }
 
-    return this.prisma.user.update({
+    const updated = await this.prisma.user.update({
       where: { id },
       data: { isBlocked, status: !isBlocked },
       select: SAFE_USER_SELECT,
     });
+
+    await this.prisma.notification.create({
+      data: {
+        userId: id,
+        type: NotificationType.system,
+        title: isBlocked ? 'Account Suspended' : 'Account Restored',
+        message: isBlocked
+          ? 'Your account has been restricted by an administrator. Contact support for help.'
+          : 'Your account has been unblocked and restored.',
+        link: '/',
+      },
+    });
+
+    return updated;
   }
 
   async deleteUser(id: string) {

@@ -100,6 +100,7 @@ export const CategoryScalarFieldEnum = {
   id: 'id',
   title: 'title',
   image: 'image',
+  parentId: 'parentId',
   createdAt: 'createdAt',
   updatedAt: 'updatedAt'
 } as const
@@ -253,6 +254,7 @@ export const UserScalarFieldEnum = {
   setupTokenExpiry: 'setupTokenExpiry',
   verifiedForget: 'verifiedForget',
   isVerified: 'isVerified',
+  nextRatingPromptAt: 'nextRatingPromptAt',
   lastLoginAt: 'lastLoginAt',
   createdAt: 'createdAt',
   updatedAt: 'updatedAt'

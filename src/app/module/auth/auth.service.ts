@@ -8,6 +8,7 @@ import {
 import { JwtService } from '@nestjs/jwt';
 import axios from 'axios';
 import * as bcrypt from 'bcrypt';
+import { NotificationType, UserRole } from 'prisma/generated/prisma/enums';
 import { createHash, randomBytes, randomInt, timingSafeEqual } from 'crypto';
 import type { Response } from 'express';
 import config from 'src/app/config';
@@ -247,6 +248,32 @@ export class AuthService {
     });
 
     const { accessToken } = this.signAuthTokens(updated, res);
+
+    // Send welcome notification to buyer and alert admins
+    const admins = await this.prisma.user.findMany({
+      where: { role: UserRole.admin },
+      select: { id: true },
+    });
+    await this.prisma.notification.createMany({
+      data: [
+        {
+          userId: updated.id,
+          type: NotificationType.system,
+          title: 'Welcome to Ovanoa!',
+          message:
+            'Your account is ready. Explore verified suppliers or create your own shop.',
+          link: '/products',
+        },
+        ...admins.map((admin) => ({
+          userId: admin.id,
+          type: NotificationType.system,
+          title: 'New User Registered',
+          message: `${updated.email} just completed signup.`,
+          link: '/admin/buyers',
+        })),
+      ],
+    });
+
     return { accessToken, user: updated };
   }
 

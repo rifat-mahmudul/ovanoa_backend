@@ -28,10 +28,12 @@ export type AggregateUser = {
 
 export type UserAvgAggregateOutputType = {
   otpAttempts: number | null
+  nextRatingPromptAt: number | null
 }
 
 export type UserSumAggregateOutputType = {
   otpAttempts: number | null
+  nextRatingPromptAt: number | null
 }
 
 export type UserMinAggregateOutputType = {
@@ -62,6 +64,7 @@ export type UserMinAggregateOutputType = {
   setupTokenExpiry: Date | null
   verifiedForget: boolean | null
   isVerified: boolean | null
+  nextRatingPromptAt: number | null
   lastLoginAt: Date | null
   createdAt: Date | null
   updatedAt: Date | null
@@ -95,6 +98,7 @@ export type UserMaxAggregateOutputType = {
   setupTokenExpiry: Date | null
   verifiedForget: boolean | null
   isVerified: boolean | null
+  nextRatingPromptAt: number | null
   lastLoginAt: Date | null
   createdAt: Date | null
   updatedAt: Date | null
@@ -128,6 +132,7 @@ export type UserCountAggregateOutputType = {
   setupTokenExpiry: number
   verifiedForget: number
   isVerified: number
+  nextRatingPromptAt: number
   lastLoginAt: number
   createdAt: number
   updatedAt: number
@@ -137,10 +142,12 @@ export type UserCountAggregateOutputType = {
 
 export type UserAvgAggregateInputType = {
   otpAttempts?: true
+  nextRatingPromptAt?: true
 }
 
 export type UserSumAggregateInputType = {
   otpAttempts?: true
+  nextRatingPromptAt?: true
 }
 
 export type UserMinAggregateInputType = {
@@ -171,6 +178,7 @@ export type UserMinAggregateInputType = {
   setupTokenExpiry?: true
   verifiedForget?: true
   isVerified?: true
+  nextRatingPromptAt?: true
   lastLoginAt?: true
   createdAt?: true
   updatedAt?: true
@@ -204,6 +212,7 @@ export type UserMaxAggregateInputType = {
   setupTokenExpiry?: true
   verifiedForget?: true
   isVerified?: true
+  nextRatingPromptAt?: true
   lastLoginAt?: true
   createdAt?: true
   updatedAt?: true
@@ -237,6 +246,7 @@ export type UserCountAggregateInputType = {
   setupTokenExpiry?: true
   verifiedForget?: true
   isVerified?: true
+  nextRatingPromptAt?: true
   lastLoginAt?: true
   createdAt?: true
   updatedAt?: true
@@ -357,6 +367,7 @@ export type UserGroupByOutputType = {
   setupTokenExpiry: Date | null
   verifiedForget: boolean
   isVerified: boolean
+  nextRatingPromptAt: number
   lastLoginAt: Date | null
   createdAt: Date
   updatedAt: Date
@@ -413,6 +424,7 @@ export type UserWhereInput = {
   setupTokenExpiry?: Prisma.DateTimeNullableFilter<"User"> | Date | string | null
   verifiedForget?: Prisma.BoolFilter<"User"> | boolean
   isVerified?: Prisma.BoolFilter<"User"> | boolean
+  nextRatingPromptAt?: Prisma.IntFilter<"User"> | number
   lastLoginAt?: Prisma.DateTimeNullableFilter<"User"> | Date | string | null
   createdAt?: Prisma.DateTimeFilter<"User"> | Date | string
   updatedAt?: Prisma.DateTimeFilter<"User"> | Date | string
@@ -454,6 +466,7 @@ export type UserOrderByWithRelationInput = {
   setupTokenExpiry?: Prisma.SortOrderInput | Prisma.SortOrder
   verifiedForget?: Prisma.SortOrder
   isVerified?: Prisma.SortOrder
+  nextRatingPromptAt?: Prisma.SortOrder
   lastLoginAt?: Prisma.SortOrderInput | Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
@@ -498,6 +511,7 @@ export type UserWhereUniqueInput = Prisma.AtLeast<{
   setupTokenExpiry?: Prisma.DateTimeNullableFilter<"User"> | Date | string | null
   verifiedForget?: Prisma.BoolFilter<"User"> | boolean
   isVerified?: Prisma.BoolFilter<"User"> | boolean
+  nextRatingPromptAt?: Prisma.IntFilter<"User"> | number
   lastLoginAt?: Prisma.DateTimeNullableFilter<"User"> | Date | string | null
   createdAt?: Prisma.DateTimeFilter<"User"> | Date | string
   updatedAt?: Prisma.DateTimeFilter<"User"> | Date | string
@@ -539,6 +553,7 @@ export type UserOrderByWithAggregationInput = {
   setupTokenExpiry?: Prisma.SortOrderInput | Prisma.SortOrder
   verifiedForget?: Prisma.SortOrder
   isVerified?: Prisma.SortOrder
+  nextRatingPromptAt?: Prisma.SortOrder
   lastLoginAt?: Prisma.SortOrderInput | Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
@@ -580,6 +595,7 @@ export type UserScalarWhereWithAggregatesInput = {
   setupTokenExpiry?: Prisma.DateTimeNullableWithAggregatesFilter<"User"> | Date | string | null
   verifiedForget?: Prisma.BoolWithAggregatesFilter<"User"> | boolean
   isVerified?: Prisma.BoolWithAggregatesFilter<"User"> | boolean
+  nextRatingPromptAt?: Prisma.IntWithAggregatesFilter<"User"> | number
   lastLoginAt?: Prisma.DateTimeNullableWithAggregatesFilter<"User"> | Date | string | null
   createdAt?: Prisma.DateTimeWithAggregatesFilter<"User"> | Date | string
   updatedAt?: Prisma.DateTimeWithAggregatesFilter<"User"> | Date | string
@@ -613,6 +629,7 @@ export type UserCreateInput = {
   setupTokenExpiry?: Date | string | null
   verifiedForget?: boolean
   isVerified?: boolean
+  nextRatingPromptAt?: number
   lastLoginAt?: Date | string | null
   createdAt?: Date | string
   updatedAt?: Date | string
@@ -654,6 +671,7 @@ export type UserUncheckedCreateInput = {
   setupTokenExpiry?: Date | string | null
   verifiedForget?: boolean
   isVerified?: boolean
+  nextRatingPromptAt?: number
   lastLoginAt?: Date | string | null
   createdAt?: Date | string
   updatedAt?: Date | string
@@ -695,6 +713,7 @@ export type UserUpdateInput = {
   setupTokenExpiry?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   verifiedForget?: Prisma.BoolFieldUpdateOperationsInput | boolean
   isVerified?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  nextRatingPromptAt?: Prisma.IntFieldUpdateOperationsInput | number
   lastLoginAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -736,6 +755,7 @@ export type UserUncheckedUpdateInput = {
   setupTokenExpiry?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   verifiedForget?: Prisma.BoolFieldUpdateOperationsInput | boolean
   isVerified?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  nextRatingPromptAt?: Prisma.IntFieldUpdateOperationsInput | number
   lastLoginAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -777,6 +797,7 @@ export type UserCreateManyInput = {
   setupTokenExpiry?: Date | string | null
   verifiedForget?: boolean
   isVerified?: boolean
+  nextRatingPromptAt?: number
   lastLoginAt?: Date | string | null
   createdAt?: Date | string
   updatedAt?: Date | string
@@ -810,6 +831,7 @@ export type UserUpdateManyMutationInput = {
   setupTokenExpiry?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   verifiedForget?: Prisma.BoolFieldUpdateOperationsInput | boolean
   isVerified?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  nextRatingPromptAt?: Prisma.IntFieldUpdateOperationsInput | number
   lastLoginAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -843,6 +865,7 @@ export type UserUncheckedUpdateManyInput = {
   setupTokenExpiry?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   verifiedForget?: Prisma.BoolFieldUpdateOperationsInput | boolean
   isVerified?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  nextRatingPromptAt?: Prisma.IntFieldUpdateOperationsInput | number
   lastLoginAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -886,6 +909,7 @@ export type UserCountOrderByAggregateInput = {
   setupTokenExpiry?: Prisma.SortOrder
   verifiedForget?: Prisma.SortOrder
   isVerified?: Prisma.SortOrder
+  nextRatingPromptAt?: Prisma.SortOrder
   lastLoginAt?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
@@ -893,6 +917,7 @@ export type UserCountOrderByAggregateInput = {
 
 export type UserAvgOrderByAggregateInput = {
   otpAttempts?: Prisma.SortOrder
+  nextRatingPromptAt?: Prisma.SortOrder
 }
 
 export type UserMaxOrderByAggregateInput = {
@@ -923,6 +948,7 @@ export type UserMaxOrderByAggregateInput = {
   setupTokenExpiry?: Prisma.SortOrder
   verifiedForget?: Prisma.SortOrder
   isVerified?: Prisma.SortOrder
+  nextRatingPromptAt?: Prisma.SortOrder
   lastLoginAt?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
@@ -956,6 +982,7 @@ export type UserMinOrderByAggregateInput = {
   setupTokenExpiry?: Prisma.SortOrder
   verifiedForget?: Prisma.SortOrder
   isVerified?: Prisma.SortOrder
+  nextRatingPromptAt?: Prisma.SortOrder
   lastLoginAt?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
@@ -963,6 +990,7 @@ export type UserMinOrderByAggregateInput = {
 
 export type UserSumOrderByAggregateInput = {
   otpAttempts?: Prisma.SortOrder
+  nextRatingPromptAt?: Prisma.SortOrder
 }
 
 export type UserCreateNestedOneWithoutBuyerConversationsInput = {
@@ -1119,6 +1147,7 @@ export type UserCreateWithoutBuyerConversationsInput = {
   setupTokenExpiry?: Date | string | null
   verifiedForget?: boolean
   isVerified?: boolean
+  nextRatingPromptAt?: number
   lastLoginAt?: Date | string | null
   createdAt?: Date | string
   updatedAt?: Date | string
@@ -1159,6 +1188,7 @@ export type UserUncheckedCreateWithoutBuyerConversationsInput = {
   setupTokenExpiry?: Date | string | null
   verifiedForget?: boolean
   isVerified?: boolean
+  nextRatingPromptAt?: number
   lastLoginAt?: Date | string | null
   createdAt?: Date | string
   updatedAt?: Date | string
@@ -1204,6 +1234,7 @@ export type UserCreateWithoutSellerConversationsInput = {
   setupTokenExpiry?: Date | string | null
   verifiedForget?: boolean
   isVerified?: boolean
+  nextRatingPromptAt?: number
   lastLoginAt?: Date | string | null
   createdAt?: Date | string
   updatedAt?: Date | string
@@ -1244,6 +1275,7 @@ export type UserUncheckedCreateWithoutSellerConversationsInput = {
   setupTokenExpiry?: Date | string | null
   verifiedForget?: boolean
   isVerified?: boolean
+  nextRatingPromptAt?: number
   lastLoginAt?: Date | string | null
   createdAt?: Date | string
   updatedAt?: Date | string
@@ -1300,6 +1332,7 @@ export type UserUpdateWithoutBuyerConversationsInput = {
   setupTokenExpiry?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   verifiedForget?: Prisma.BoolFieldUpdateOperationsInput | boolean
   isVerified?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  nextRatingPromptAt?: Prisma.IntFieldUpdateOperationsInput | number
   lastLoginAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -1340,6 +1373,7 @@ export type UserUncheckedUpdateWithoutBuyerConversationsInput = {
   setupTokenExpiry?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   verifiedForget?: Prisma.BoolFieldUpdateOperationsInput | boolean
   isVerified?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  nextRatingPromptAt?: Prisma.IntFieldUpdateOperationsInput | number
   lastLoginAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -1391,6 +1425,7 @@ export type UserUpdateWithoutSellerConversationsInput = {
   setupTokenExpiry?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   verifiedForget?: Prisma.BoolFieldUpdateOperationsInput | boolean
   isVerified?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  nextRatingPromptAt?: Prisma.IntFieldUpdateOperationsInput | number
   lastLoginAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -1431,6 +1466,7 @@ export type UserUncheckedUpdateWithoutSellerConversationsInput = {
   setupTokenExpiry?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   verifiedForget?: Prisma.BoolFieldUpdateOperationsInput | boolean
   isVerified?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  nextRatingPromptAt?: Prisma.IntFieldUpdateOperationsInput | number
   lastLoginAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -1471,6 +1507,7 @@ export type UserCreateWithoutSentMessagesInput = {
   setupTokenExpiry?: Date | string | null
   verifiedForget?: boolean
   isVerified?: boolean
+  nextRatingPromptAt?: number
   lastLoginAt?: Date | string | null
   createdAt?: Date | string
   updatedAt?: Date | string
@@ -1511,6 +1548,7 @@ export type UserUncheckedCreateWithoutSentMessagesInput = {
   setupTokenExpiry?: Date | string | null
   verifiedForget?: boolean
   isVerified?: boolean
+  nextRatingPromptAt?: number
   lastLoginAt?: Date | string | null
   createdAt?: Date | string
   updatedAt?: Date | string
@@ -1567,6 +1605,7 @@ export type UserUpdateWithoutSentMessagesInput = {
   setupTokenExpiry?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   verifiedForget?: Prisma.BoolFieldUpdateOperationsInput | boolean
   isVerified?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  nextRatingPromptAt?: Prisma.IntFieldUpdateOperationsInput | number
   lastLoginAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -1607,6 +1646,7 @@ export type UserUncheckedUpdateWithoutSentMessagesInput = {
   setupTokenExpiry?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   verifiedForget?: Prisma.BoolFieldUpdateOperationsInput | boolean
   isVerified?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  nextRatingPromptAt?: Prisma.IntFieldUpdateOperationsInput | number
   lastLoginAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -1647,6 +1687,7 @@ export type UserCreateWithoutNotificationsInput = {
   setupTokenExpiry?: Date | string | null
   verifiedForget?: boolean
   isVerified?: boolean
+  nextRatingPromptAt?: number
   lastLoginAt?: Date | string | null
   createdAt?: Date | string
   updatedAt?: Date | string
@@ -1687,6 +1728,7 @@ export type UserUncheckedCreateWithoutNotificationsInput = {
   setupTokenExpiry?: Date | string | null
   verifiedForget?: boolean
   isVerified?: boolean
+  nextRatingPromptAt?: number
   lastLoginAt?: Date | string | null
   createdAt?: Date | string
   updatedAt?: Date | string
@@ -1743,6 +1785,7 @@ export type UserUpdateWithoutNotificationsInput = {
   setupTokenExpiry?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   verifiedForget?: Prisma.BoolFieldUpdateOperationsInput | boolean
   isVerified?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  nextRatingPromptAt?: Prisma.IntFieldUpdateOperationsInput | number
   lastLoginAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -1783,6 +1826,7 @@ export type UserUncheckedUpdateWithoutNotificationsInput = {
   setupTokenExpiry?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   verifiedForget?: Prisma.BoolFieldUpdateOperationsInput | boolean
   isVerified?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  nextRatingPromptAt?: Prisma.IntFieldUpdateOperationsInput | number
   lastLoginAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -1823,6 +1867,7 @@ export type UserCreateWithoutProductViewsInput = {
   setupTokenExpiry?: Date | string | null
   verifiedForget?: boolean
   isVerified?: boolean
+  nextRatingPromptAt?: number
   lastLoginAt?: Date | string | null
   createdAt?: Date | string
   updatedAt?: Date | string
@@ -1863,6 +1908,7 @@ export type UserUncheckedCreateWithoutProductViewsInput = {
   setupTokenExpiry?: Date | string | null
   verifiedForget?: boolean
   isVerified?: boolean
+  nextRatingPromptAt?: number
   lastLoginAt?: Date | string | null
   createdAt?: Date | string
   updatedAt?: Date | string
@@ -1919,6 +1965,7 @@ export type UserUpdateWithoutProductViewsInput = {
   setupTokenExpiry?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   verifiedForget?: Prisma.BoolFieldUpdateOperationsInput | boolean
   isVerified?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  nextRatingPromptAt?: Prisma.IntFieldUpdateOperationsInput | number
   lastLoginAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -1959,6 +2006,7 @@ export type UserUncheckedUpdateWithoutProductViewsInput = {
   setupTokenExpiry?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   verifiedForget?: Prisma.BoolFieldUpdateOperationsInput | boolean
   isVerified?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  nextRatingPromptAt?: Prisma.IntFieldUpdateOperationsInput | number
   lastLoginAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -1999,6 +2047,7 @@ export type UserCreateWithoutWebsiteRatingsInput = {
   setupTokenExpiry?: Date | string | null
   verifiedForget?: boolean
   isVerified?: boolean
+  nextRatingPromptAt?: number
   lastLoginAt?: Date | string | null
   createdAt?: Date | string
   updatedAt?: Date | string
@@ -2039,6 +2088,7 @@ export type UserUncheckedCreateWithoutWebsiteRatingsInput = {
   setupTokenExpiry?: Date | string | null
   verifiedForget?: boolean
   isVerified?: boolean
+  nextRatingPromptAt?: number
   lastLoginAt?: Date | string | null
   createdAt?: Date | string
   updatedAt?: Date | string
@@ -2095,6 +2145,7 @@ export type UserUpdateWithoutWebsiteRatingsInput = {
   setupTokenExpiry?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   verifiedForget?: Prisma.BoolFieldUpdateOperationsInput | boolean
   isVerified?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  nextRatingPromptAt?: Prisma.IntFieldUpdateOperationsInput | number
   lastLoginAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -2135,6 +2186,7 @@ export type UserUncheckedUpdateWithoutWebsiteRatingsInput = {
   setupTokenExpiry?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   verifiedForget?: Prisma.BoolFieldUpdateOperationsInput | boolean
   isVerified?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  nextRatingPromptAt?: Prisma.IntFieldUpdateOperationsInput | number
   lastLoginAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -2175,6 +2227,7 @@ export type UserCreateWithoutSellerInput = {
   setupTokenExpiry?: Date | string | null
   verifiedForget?: boolean
   isVerified?: boolean
+  nextRatingPromptAt?: number
   lastLoginAt?: Date | string | null
   createdAt?: Date | string
   updatedAt?: Date | string
@@ -2215,6 +2268,7 @@ export type UserUncheckedCreateWithoutSellerInput = {
   setupTokenExpiry?: Date | string | null
   verifiedForget?: boolean
   isVerified?: boolean
+  nextRatingPromptAt?: number
   lastLoginAt?: Date | string | null
   createdAt?: Date | string
   updatedAt?: Date | string
@@ -2271,6 +2325,7 @@ export type UserUpdateWithoutSellerInput = {
   setupTokenExpiry?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   verifiedForget?: Prisma.BoolFieldUpdateOperationsInput | boolean
   isVerified?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  nextRatingPromptAt?: Prisma.IntFieldUpdateOperationsInput | number
   lastLoginAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -2311,6 +2366,7 @@ export type UserUncheckedUpdateWithoutSellerInput = {
   setupTokenExpiry?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   verifiedForget?: Prisma.BoolFieldUpdateOperationsInput | boolean
   isVerified?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  nextRatingPromptAt?: Prisma.IntFieldUpdateOperationsInput | number
   lastLoginAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -2351,6 +2407,7 @@ export type UserCreateWithoutWishlistsInput = {
   setupTokenExpiry?: Date | string | null
   verifiedForget?: boolean
   isVerified?: boolean
+  nextRatingPromptAt?: number
   lastLoginAt?: Date | string | null
   createdAt?: Date | string
   updatedAt?: Date | string
@@ -2391,6 +2448,7 @@ export type UserUncheckedCreateWithoutWishlistsInput = {
   setupTokenExpiry?: Date | string | null
   verifiedForget?: boolean
   isVerified?: boolean
+  nextRatingPromptAt?: number
   lastLoginAt?: Date | string | null
   createdAt?: Date | string
   updatedAt?: Date | string
@@ -2447,6 +2505,7 @@ export type UserUpdateWithoutWishlistsInput = {
   setupTokenExpiry?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   verifiedForget?: Prisma.BoolFieldUpdateOperationsInput | boolean
   isVerified?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  nextRatingPromptAt?: Prisma.IntFieldUpdateOperationsInput | number
   lastLoginAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -2487,6 +2546,7 @@ export type UserUncheckedUpdateWithoutWishlistsInput = {
   setupTokenExpiry?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   verifiedForget?: Prisma.BoolFieldUpdateOperationsInput | boolean
   isVerified?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  nextRatingPromptAt?: Prisma.IntFieldUpdateOperationsInput | number
   lastLoginAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -2612,6 +2672,7 @@ export type UserSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = r
   setupTokenExpiry?: boolean
   verifiedForget?: boolean
   isVerified?: boolean
+  nextRatingPromptAt?: boolean
   lastLoginAt?: boolean
   createdAt?: boolean
   updatedAt?: boolean
@@ -2654,6 +2715,7 @@ export type UserSelectCreateManyAndReturn<ExtArgs extends runtime.Types.Extensio
   setupTokenExpiry?: boolean
   verifiedForget?: boolean
   isVerified?: boolean
+  nextRatingPromptAt?: boolean
   lastLoginAt?: boolean
   createdAt?: boolean
   updatedAt?: boolean
@@ -2687,6 +2749,7 @@ export type UserSelectUpdateManyAndReturn<ExtArgs extends runtime.Types.Extensio
   setupTokenExpiry?: boolean
   verifiedForget?: boolean
   isVerified?: boolean
+  nextRatingPromptAt?: boolean
   lastLoginAt?: boolean
   createdAt?: boolean
   updatedAt?: boolean
@@ -2720,12 +2783,13 @@ export type UserSelectScalar = {
   setupTokenExpiry?: boolean
   verifiedForget?: boolean
   isVerified?: boolean
+  nextRatingPromptAt?: boolean
   lastLoginAt?: boolean
   createdAt?: boolean
   updatedAt?: boolean
 }
 
-export type UserOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "email" | "username" | "firstName" | "lastName" | "password" | "role" | "activeMode" | "country" | "address" | "appartment" | "city" | "postcode" | "dateOfBirth" | "gender" | "status" | "isBlocked" | "image" | "phone" | "googleId" | "otp" | "otpExpiry" | "otpAttempts" | "setupToken" | "setupTokenExpiry" | "verifiedForget" | "isVerified" | "lastLoginAt" | "createdAt" | "updatedAt", ExtArgs["result"]["user"]>
+export type UserOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "email" | "username" | "firstName" | "lastName" | "password" | "role" | "activeMode" | "country" | "address" | "appartment" | "city" | "postcode" | "dateOfBirth" | "gender" | "status" | "isBlocked" | "image" | "phone" | "googleId" | "otp" | "otpExpiry" | "otpAttempts" | "setupToken" | "setupTokenExpiry" | "verifiedForget" | "isVerified" | "nextRatingPromptAt" | "lastLoginAt" | "createdAt" | "updatedAt", ExtArgs["result"]["user"]>
 export type UserInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   seller?: boolean | Prisma.User$sellerArgs<ExtArgs>
   wishlists?: boolean | Prisma.User$wishlistsArgs<ExtArgs>
@@ -2780,6 +2844,7 @@ export type $UserPayload<ExtArgs extends runtime.Types.Extensions.InternalArgs =
     setupTokenExpiry: Date | null
     verifiedForget: boolean
     isVerified: boolean
+    nextRatingPromptAt: number
     lastLoginAt: Date | null
     createdAt: Date
     updatedAt: Date
@@ -3241,6 +3306,7 @@ export interface UserFieldRefs {
   readonly setupTokenExpiry: Prisma.FieldRef<"User", 'DateTime'>
   readonly verifiedForget: Prisma.FieldRef<"User", 'Boolean'>
   readonly isVerified: Prisma.FieldRef<"User", 'Boolean'>
+  readonly nextRatingPromptAt: Prisma.FieldRef<"User", 'Int'>
   readonly lastLoginAt: Prisma.FieldRef<"User", 'DateTime'>
   readonly createdAt: Prisma.FieldRef<"User", 'DateTime'>
   readonly updatedAt: Prisma.FieldRef<"User", 'DateTime'>

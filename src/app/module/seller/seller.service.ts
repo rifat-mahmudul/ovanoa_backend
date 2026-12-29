@@ -96,6 +96,32 @@ export class SellerService {
       return seller;
     });
 
+    const admins = await this.prisma.user.findMany({
+      where: { role: UserRole.admin },
+      select: { id: true },
+    });
+    if (admins.length > 0) {
+      await this.prisma.notification.createMany({
+        data: admins.map((admin) => ({
+          userId: admin.id,
+          type: NotificationType.new_seller_request,
+          title: 'New Seller Shop Created',
+          message: `"${createdSeller.shopName}" joined as a new seller shop.`,
+          link: '/admin/verifications',
+        })),
+      });
+    }
+
+    await this.prisma.notification.create({
+      data: {
+        userId,
+        type: NotificationType.system,
+        title: 'Shop Created Successfully',
+        message: `Your shop "${createdSeller.shopName}" is ready. Submit KYC documents to get verified.`,
+        link: '/seller/my-shop',
+      },
+    });
+
     return createdSeller;
   }
 
@@ -305,7 +331,7 @@ export class SellerService {
       kycSubmitted = true;
     }
 
-    if (kycSubmitted && seller.sellerStatus === SellerStatus.rejected) {
+    if (kycSubmitted) {
       data.sellerStatus = SellerStatus.pending;
     }
 
@@ -330,6 +356,16 @@ export class SellerService {
           })),
         });
       }
+
+      await this.prisma.notification.create({
+        data: {
+          userId: updated.sellerId,
+          type: NotificationType.system,
+          title: 'KYC Documents Submitted',
+          message: `Your verification request for "${updated.shopName}" is under admin review.`,
+          link: '/seller/my-shop',
+        },
+      });
     }
 
     return updated;

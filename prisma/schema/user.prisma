@@ -26,6 +26,7 @@ model User {
   setupTokenExpiry    DateTime?
   verifiedForget      Boolean         @default(false)
   isVerified          Boolean         @default(false)
+  nextRatingPromptAt  Int             @default(5)
   lastLoginAt         DateTime?
   createdAt           DateTime        @default(now())
   updatedAt           DateTime        @updatedAt
